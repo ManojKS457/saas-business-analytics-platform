@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verify Your Email</title>
+  <style>
+    body { background: #07111f; color: #f4f8ff; font-family: Arial, sans-serif; margin: 0; padding: 24px; }
+    .container { background: #0c1a36; border-radius: 18px; padding: 32px; border: 1px solid rgba(255,255,255,0.08); max-width: 600px; margin: 0 auto; }
+    h1 { margin-top: 0; color: #ffffff; font-size: 24px; }
+    p { color: #b1c0e0; line-height: 1.7; margin: 16px 0; }
+    .btn { display: inline-block; padding: 12px 32px; border-radius: 999px; background: linear-gradient(135deg, #4f82ff 0%, #3a5fd6 100%); color: #ffffff; text-decoration: none; font-weight: 600; margin-top: 16px; }
+    .code { background: #161f41; padding: 16px; border-radius: 8px; font-family: monospace; font-size: 14px; color: #4f82ff; text-align: center; margin: 16px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Verify Your Email Address</h1>
+    <p>Thank you for signing up! Please verify your email address to activate your account and access the SaaS Business Analytics Platform.</p>
+    <p>Click the button below to verify your email:</p>
+    <a href="{{VERIFICATION_LINK}}" class="btn">Verify Email</a>
+    <p>Or copy and paste this link in your browser:</p>
+    <div class="code">{{VERIFICATION_LINK}}</div>
+    <p style="color: #7a8bb3; font-size: 12px;">This link expires in 24 hours. If you didn't sign up for this account, please ignore this email.</p>
+  </div>
+</body>
+</html>

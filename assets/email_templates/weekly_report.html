@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weekly Analytics Report</title>
+  <style>
+    body { background: #07111f; color: #f4f8ff; font-family: Arial, sans-serif; margin: 0; padding: 24px; }
+    .container { background: #0c1a36; border-radius: 18px; padding: 32px; border: 1px solid rgba(255,255,255,0.08); max-width: 600px; margin: 0 auto; }
+    h1 { margin-top: 0; color: #ffffff; font-size: 24px; }
+    .subtitle { color: #7a8bb3; font-size: 14px; margin: -12px 0 16px 0; }
+    p { color: #b1c0e0; line-height: 1.7; margin: 16px 0; }
+    .btn { display: inline-block; padding: 12px 32px; border-radius: 999px; background: linear-gradient(135deg, #4f82ff 0%, #3a5fd6 100%); color: #ffffff; text-decoration: none; font-weight: 600; margin-top: 16px; }
+    .metric { display: inline-block; background: #161f41; padding: 12px 16px; border-radius: 6px; margin: 4px; color: #4f82ff; font-weight: 600; }
+    .footer { color: #7a8bb3; font-size: 12px; margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📊 Your Weekly Analytics Report</h1>
+    <p class="subtitle">Week of {{WEEK_DATE}}</p>
+    <p>Your SaaS Business Analytics dashboard has generated this week's performance summary. Review key metrics and trends:</p>
+    <div>
+      <span class="metric">Revenue ↗</span>
+      <span class="metric">Churn ↘</span>
+      <span class="metric">Customers ↗</span>
+    </div>
+    <p>Login to your dashboard to access detailed charts, forecasts, and actionable insights.</p>
+    <a href="{{REPORT_URL}}" class="btn">View Full Report</a>
+    <div class="footer">
+      <p>This is an automated report sent from your SaaS Analytics Platform. <a href="#" style="color: #4f82ff;">Manage preferences</a></p>
+    </div>
+  </div>
+</body>
+</html>
