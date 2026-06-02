@@ -10,6 +10,9 @@ def initialize_session():
 
     if "oauth_state" not in st.session_state:
         st.session_state.oauth_state = None
+    
+    if "theme" not in st.session_state:
+        st.session_state.theme = "system"
 
 
 def set_user_session(user):
@@ -25,3 +28,4 @@ def logout():
     st.session_state.user = None
     st.session_state.oauth_state = None
     st.query_params.clear()
+

@@ -8,6 +8,7 @@ def sidebar_menu():
             menu_title="Navigation",
 
             options=[
+                "Upload & Analyze",
                 "Dashboard",
                 "Analytics",
                 "Revenue",
@@ -18,6 +19,7 @@ def sidebar_menu():
             ],
 
             icons=[
+                "cloud-arrow-up",
                 "house",
                 "bar-chart",
                 "currency-dollar",

@@ -14,23 +14,29 @@ from dashboard.dashboard_home import show_dashboard
 from dashboard.forecast_dashboard import show_forecast
 from dashboard.reports_dashboard import show_reports
 from dashboard.revenue_dashboard import show_revenue
+from dashboard.user_data_dashboard import show_user_data_dashboard
 from database.init_db import create_database
-from utils.helpers import local_css, load_html
+from utils.helpers import local_css, load_html, get_theme_css
 
-initialize_session()
-create_database()
-local_css("assets/styles.css")
-
+# MUST call set_page_config first before any other Streamlit commands
 st.set_page_config(
     page_title="SaaS Analytics",
     page_icon="📊",
     layout="wide"
 )
 
+initialize_session()
+create_database()
+local_css("assets/styles.css")
+
+# Apply dark theme permanently
+dark_theme_css = get_theme_css("dark")
+st.markdown(dark_theme_css, unsafe_allow_html=True)
+
 st.markdown(
     "<style>"
-    "body { background-color: transparent; }"
-    "section.main { padding-top: 1rem; }"
+    "body { background-color: transparent; color: inherit; }"
+    "section.main { padding-top: 1rem; background: inherit; }"
     "</style>",
     unsafe_allow_html=True
 )
@@ -46,7 +52,9 @@ if st.session_state.logged_in:
             st.rerun()
 
     page = sidebar_menu()
-    if page == "Dashboard":
+    if page == "Upload & Analyze":
+        show_user_data_dashboard()
+    elif page == "Dashboard":
         show_dashboard()
     elif page == "Analytics":
         show_analytics()
@@ -63,22 +71,35 @@ if st.session_state.logged_in:
         st.info("Application settings and account options will be available here.")
 
 else:
+    # Hide sidebar on landing page
+    st.set_page_config(
+        page_title="SaaS Analytics",
+        page_icon="📊",
+        layout="wide",
+        initial_sidebar_state="collapsed"
+    )
+    
     st.markdown(load_html("assets/templates/landing.html"), unsafe_allow_html=True)
 
-    menu = st.sidebar.selectbox(
-        "Menu",
-        [
-            "Login",
-            "Signup"
-        ]
-    )
+    # Use session state to track current page
+    if "auth_page" not in st.session_state:
+        st.session_state.auth_page = "login"
 
-    if menu == "Login":
+    # Top navigation buttons
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("Login", use_container_width=True, key="btn_login"):
+            st.session_state.auth_page = "login"
+    with col2:
+        if st.button("Sign Up", use_container_width=True, key="btn_signup"):
+            st.session_state.auth_page = "signup"
+
+    if st.session_state.auth_page == "login":
         login_page()
         st.markdown("---")
         google_login()
 
-    elif menu == "Signup":
+    elif st.session_state.auth_page == "signup":
         signup_page()
         st.markdown("---")
         st.info("Or register instantly using Google.")

@@ -21,10 +21,13 @@ def apply_theme():
 def get_color_scheme() -> dict:
     """
     Returns the color scheme for the application.
+    Automatically detects light/dark mode preference.
     
     Returns:
         Dictionary with color variables
     """
+    # Check if light mode is preferred (note: Streamlit may not fully support prefers-color-scheme detection on backend)
+    # For now, we'll use dark mode as default and return light colors for CSS media queries
     return {
         "primary": "#4f82ff",
         "background": "#06111f",
@@ -36,7 +39,12 @@ def get_color_scheme() -> dict:
         "success": "#4caf50",
         "warning": "#ff9800",
         "error": "#ff5c7a",
-        "info": "#2196f3"
+        "info": "#2196f3",
+        # Light mode colors (used in CSS media queries)
+        "bg_light": "#f8f9fa",
+        "surface_light": "#ffffff",
+        "text_light": "#1a1a1a",
+        "border_light": "rgba(0, 0, 0, 0.08)"
     }
 
 

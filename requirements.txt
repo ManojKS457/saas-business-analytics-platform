@@ -3,6 +3,8 @@ streamlit-option-menu
 plotly
 pandas
 numpy
+openpyxl
+xlrd
 sqlalchemy
 psycopg2-binary
 python-dotenv
