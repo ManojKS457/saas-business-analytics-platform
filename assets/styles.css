@@ -10,19 +10,28 @@
   --border: rgba(255,255,255,0.12);
 }
 
-/* Light mode theme */
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg: #f8f9fa;
-    --surface: #ffffff;
-    --surface-strong: #f0f2f5;
-    --surface-soft: #e8eaed;
-    --text: #1a1a1a;
-    --muted: #5f6368;
-    --accent: #1f71b8;
-    --accent-soft: #185abc;
-    --border: rgba(0,0,0,0.08);
-  }
+/* Hide Theme Switcher - Force Dark Mode Only */
+[data-testid="stToolbar"] button:has(svg[viewBox="0 0 24 24"]) {
+  display: none !important;
+}
+
+/* Hide theme selector menu items */
+[role="menuitem"]:has-text("Light"),
+[role="menuitem"]:has-text("Dark"),
+[role="menuitem"]:has-text("System") {
+  display: none !important;
+}
+
+/* Alternative method to hide theme buttons */
+button[aria-label*="theme"],
+button[aria-label*="Theme"],
+[data-testid="stSettingsButton"] {
+  display: none !important;
+}
+
+/* Ensure no light mode can ever be applied */
+html {
+  color-scheme: dark !important;
 }
 
 body, .stApp, .css-18e3th9 {
@@ -30,37 +39,13 @@ body, .stApp, .css-18e3th9 {
   color: var(--text) !important;
 }
 
-@media (prefers-color-scheme: light) {
-  body, .stApp, .css-18e3th9 {
-    background: #f8f9fa !important;
-    color: #1a1a1a !important;
-  }
-}
-
 section.main {
   padding-top: 1.2rem !important;
   background: var(--bg) !important;
 }
 
-@media (prefers-color-scheme: light) {
-  section.main {
-    background: #f8f9fa !important;
-  }
-}
-
 .css-1d391kg, .css-1v0mbdj {
   background: transparent !important;
-}
-
-@media (prefers-color-scheme: light) {
-  .css-1d391kg, .css-1v0mbdj {
-    background: #f8f9fa !important;
-  }
-  
-  /* Ensure light mode across all main containers */
-  * {
-    scrollbar-color: rgba(0,0,0,0.2) #f0f2f5;
-  }
 }
 
 .hero {
@@ -70,14 +55,6 @@ section.main {
   padding: 2.4rem;
   margin-bottom: 1.5rem;
   box-shadow: 0 20px 55px rgba(0,0,0,0.27);
-}
-
-@media (prefers-color-scheme: light) {
-  .hero {
-    background: linear-gradient(135deg, rgba(31,113,184,0.9), rgba(13,71,161,0.85));
-    border: 1px solid rgba(0,0,0,0.08);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  }
 }
 
 .hero h1 {
@@ -94,12 +71,6 @@ section.main {
   max-width: 780px;
 }
 
-@media (prefers-color-scheme: light) {
-  .hero p {
-    color: #ffffff;
-  }
-}
-
 .auth-panel,
 .summary-panel,
 .report-panel {
@@ -111,27 +82,11 @@ section.main {
   margin-bottom: 1.5rem;
 }
 
-@media (prefers-color-scheme: light) {
-  .auth-panel,
-  .summary-panel,
-  .report-panel {
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-  }
-}
-
 .auth-panel h2,
 .summary-panel h2,
 .report-panel h2 {
   margin-bottom: 0.75rem;
   color: #ffffff;
-}
-
-@media (prefers-color-scheme: light) {
-  .auth-panel h2,
-  .summary-panel h2,
-  .report-panel h2 {
-    color: #1a1a1a;
-  }
 }
 
 .auth-panel p,
@@ -154,14 +109,6 @@ section.main {
   border-radius: 24px;
   padding: 1.4rem 1.25rem;
   color: #ffffff;
-}
-
-@media (prefers-color-scheme: light) {
-  .metric-card {
-    background: var(--surface-strong);
-    border: 1px solid rgba(0,0,0,0.08);
-    color: #1a1a1a;
-  }
 }
 
 .metric-card h3 {
@@ -218,201 +165,13 @@ button {
   background: rgba(79, 130, 255, 0.24) !important;
 }
 
-@media (prefers-color-scheme: light) {
-  .modebar,
-  .modebar-group,
-  .modebar-btn {
-    background: #ffffff !important;
-    border: 1px solid rgba(0,0,0,0.08) !important;
-    color: #1a1a1a !important;
-  }
-
-  .modebar-btn:hover {
-    background: #f0f2f5 !important;
-  }
-}
-
 .stDataFrame {
   background: var(--surface) !important;
   border: 1px solid rgba(255,255,255,0.08) !important;
 }
 
-@media (prefers-color-scheme: light) {
-  .stDataFrame {
-    background: #ffffff !important;
-    border: 1px solid rgba(0,0,0,0.08) !important;
-  }
-}
+/* Dark Mode Only - All Light Mode Removed */
 
-@media (prefers-color-scheme: light) {
-  [data-testid="stHeader"] {
-    background: #f8f9fa !important;
-  }
-  
-  .stTabs [role="tablist"],
-  .stTabs [role="tabpanel"] {
-    background: #f8f9fa !important;
-  }
-  
-  .stFileUploader,
-  .stFileUploader > div {
-    background: #f8f9fa !important;
-  }
-  
-  /* Input and form elements */
-  input, 
-  textarea, 
-  .stTextInput,
-  .stNumberInput,
-  .stSelectbox {
-    background: #ffffff !important;
-    color: #1a1a1a !important;
-    border-color: rgba(0,0,0,0.1) !important;
-  }
-  
-  /* All stContainers and blocks */
-  [data-testid="stVerticalBlock"] {
-    background: #f8f9fa !important;
-  }
-  
-  [data-testid="stVerticalBlockBorderWrapper"] {
-    background: #f8f9fa !important;
-  }
-  
-  .stMainBlockContainer {
-    background: #f8f9fa !important;
-  }
-
-  /* Main content area */
-  [data-testid="stAppViewContainer"] {
-    background: #f8f9fa !important;
-  }
-
-  /* Ensure all text is dark */
-  h1, h2, h3, h4, h5, h6, p, span, label, div {
-    color: inherit !important;
-  }
-
-  /* Card and panel backgrounds */
-  .stMetric, .stMetricDelta, .metric-card {
-    background: #ffffff !important;
-    color: #1a1a1a !important;
-  }
-
-  /* Expanders and containers */
-  .streamlit-expanderContent {
-    background: #ffffff !important;
-  }
-  
-  /* Override inline styles from cards */
-  div[style*="background: linear-gradient(135deg, rgba(79, 130, 255"],
-  div[style*="#0f1a36"] {
-    background: #ffffff !important;
-    border-color: rgba(0, 0, 0, 0.08) !important;
-  }
-  
-  div[style*="#0f1a36"] p,
-  div[style*="background: linear-gradient(135deg, rgba(79, 130, 255"] p,
-  div[style*="#ffffff"] p {
-    color: #1a1a1a !important;
-  }
-  
-  div[style*="#9bb3d2"],
-  div[style*="#b1c0e0"],
-  div[style*="#7a8bb3"] {
-    color: #5f6368 !important;
-  }
-}
-
-/* Manual theme selection via data-theme attribute - Light Mode */
-[data-theme="light"] {
-  --bg: #f8f9fa !important;
-  --surface: #ffffff !important;
-  --surface-strong: #f0f2f5 !important;
-  --surface-soft: #e8eaed !important;
-  --text: #1a1a1a !important;
-  --muted: #5f6368 !important;
-  --accent: #1f71b8 !important;
-  --accent-soft: #185abc !important;
-  --border: rgba(0, 0, 0, 0.08) !important;
-}
-
-[data-theme="light"] body,
-[data-theme="light"] .stApp,
-[data-theme="light"] .css-18e3th9,
-[data-theme="light"] section.main,
-[data-theme="light"] [data-testid="stAppViewContainer"],
-[data-theme="light"] [data-testid="stHeader"] {
-  background: #f8f9fa !important;
-  color: #1a1a1a !important;
-}
-
-[data-theme="light"] [data-testid="stVerticalBlock"],
-[data-theme="light"] [data-testid="stVerticalBlockBorderWrapper"],
-[data-theme="light"] .stMainBlockContainer,
-[data-theme="light"] .css-1d391kg,
-[data-theme="light"] .css-1v0mbdj {
-  background: #f8f9fa !important;
-}
-
-[data-theme="light"] input,
-[data-theme="light"] textarea,
-[data-theme="light"] .stTextInput,
-[data-theme="light"] .stNumberInput,
-[data-theme="light"] .stSelectbox {
-  background: #ffffff !important;
-  color: #1a1a1a !important;
-  border-color: rgba(0, 0, 0, 0.1) !important;
-}
-
-[data-theme="light"] .stTabs [role="tablist"],
-[data-theme="light"] .stTabs [role="tabpanel"],
-[data-theme="light"] .stFileUploader,
-[data-theme="light"] .stFileUploader > div,
-[data-theme="light"] .stMetric,
-[data-theme="light"] .stMetricDelta,
-[data-theme="light"] .metric-card,
-[data-theme="light"] .streamlit-expanderContent {
-  background: #ffffff !important;
-  color: #1a1a1a !important;
-}
-
-[data-theme="light"] div[style*="background: linear-gradient(135deg, rgba(79, 130, 255"],
-[data-theme="light"] div[style*="#0f1a36"] {
-  background: #ffffff !important;
-  border-color: rgba(0, 0, 0, 0.08) !important;
-}
-
-[data-theme="light"] h1,
-[data-theme="light"] h2,
-[data-theme="light"] h3,
-[data-theme="light"] h4,
-[data-theme="light"] h5,
-[data-theme="light"] h6,
-[data-theme="light"] p,
-[data-theme="light"] span,
-[data-theme="light"] label {
-  color: #1a1a1a !important;
-}
-
-[data-theme="light"] .modebar,
-[data-theme="light"] .modebar-group,
-[data-theme="light"] .modebar-btn {
-  background: #ffffff !important;
-  border: 1px solid rgba(0, 0, 0, 0.08) !important;
-  color: #1a1a1a !important;
-}
-
-[data-theme="light"] .modebar-btn:hover {
-  background: #f0f2f5 !important;
-}
-
-[data-theme="light"] .stDataFrame {
-  background: #ffffff !important;
-  border: 1px solid rgba(0, 0, 0, 0.08) !important;
-}
-
-/* Manual theme selection via data-theme attribute - Dark Mode */
 [data-theme="dark"] {
   --bg: #06111f !important;
   --surface: #0f1a36 !important;
@@ -492,4 +251,29 @@ button {
 [data-theme="dark"] .stDataFrame {
   background: #0f1a36 !important;
   border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Force Dark Mode - Override any light mode attempts */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: dark !important;
+  }
+  
+  html, body, .stApp {
+    background-color: #06111f !important;
+    background: #06111f !important;
+    color: #f4f8ff !important;
+  }
+}
+
+/* Additional dark mode enforcement */
+* {
+  color-scheme: dark !important;
+}
+
+/* Ensure Streamlit always uses dark theme */
+[data-testid="stAppViewContainer"],
+[data-testid="stHeader"],
+[data-testid="stSidebar"] {
+  color-scheme: dark !important;
 }
